@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NBA Registration</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #1f2937;
+}
+
+.container {
+  max-width: 850px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+  text-align: center;
+  color: #1d4ed8;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-top: 25px;
+  color: #111827;
+  border-bottom: 2px solid #1d4ed8;
+  padding-bottom: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th {
+  background: #1d4ed8;
+  color: white;
+  padding: 10px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+  background-color: #f3f4f6;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: #1d4ed8;
+  outline: none;
+  box-shadow: 0 0 5px rgba(29, 78, 216, 0.4);
+}
+
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button[type="submit"] {
+  background-color: #1d4ed8;
+  color: white;
+}
+
+button[type="submit"]:hover {
+  background-color: #2563eb;
+}
+
+button[type="reset"] {
+  background-color: #e5e7eb;
+}
+
+button[type="reset"]:hover {
+  background-color: #d1d5db;
+}
+
+
+.success {
+  color: green;
+  font-weight: bold;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>Ray NBA Event Registration</h1>
+  <p class="subtext">Choose a game, pick your ticket type, and lock in your spot.</p>
+
+  <h2>Upcoming Games</h2>
+  <table>
+    <tr>
+      <th>Event</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Location</th>
+    </tr>
+
+    <tr>
+      <td>Lakers vs Warriors</td>
+      <td>2026-03-10</td>
+      <td>7:00 PM</td>
+      <td>Crypto Arena</td>
+    </tr>
+
+    <tr>
+      <td>Celtics vs Bucks</td>
+      <td>2026-03-12</td>
+      <td>6:30 PM</td>
+      <td>TD Garden</td>
+    </tr>
+
+    <tr>
+      <td>Heat vs Knicks</td>
+      <td>2026-03-15</td>
+      <td>8:00 PM</td>
+      <td>MSG</td>
+    </tr>
+
+    <tr>
+      <td>Suns vs Nuggets</td>
+      <td>2026-03-18</td>
+      <td>7:30 PM</td>
+      <td>Footprint Center</td>
+    </tr>
+  </table>
+
+  <h2>Register</h2>
+
+  <form onsubmit="return validateForm()" method="post">
+
+    <label>Full Name:</label>
+    <input type="text" id="name" placeholder="NAME">
+
+    <label>Email:</label>
+    <input type="email" id="email" placeholder="EMAIL" required>
+
+    <label>Password:</label>
+    <input type="password" id="pass" placeholder="Password">
+
+    <label>Confirm Password:</label>
+    <input type="password" id="confirm">
+
+    <label>Age (16-80):</label>
+    <input type="number" id="age" min="16" max="80" placeholder="AGE">
+
+    <label>Country:</label>
+    <select>
+      <option>USA</option>
+      <option>Canada</option>
+    </select>
+
+    <div class="row">
+      <div class="col">
+        <p class="label-title">Ticket Type:</p>
+        <label class="inline"><input type="radio" name="ticket" value="standard" required> Standard</label>
+        <label class="inline"><input type="radio" name="ticket" value="vip"> VIP</label>
+      </div>
+
+      <div class="col">
+        <p class="label-title">Extras:</p>
+        <label class="inline"><input type="checkbox" value="parking"> Parking</label>
+        <label class="inline"><input type="checkbox" value="meal"> Meal</label>
+      </div>
+    </div>
+
+    <label>Event Date:</label>
+    <input type="date">
+
+    <label>Arrival Time:</label>
+    <input type="time">
+
+    <div class="btns">
+      <button type="submit">Submit</button>
+      <button type="reset" class="secondary">Reset</button>
+    </div>
+
+  </form>
+
+  <p id="message"></p>
+
+</div>
+
+<script>
+function validateForm() {
+  var pass = document.getElementById("pass").value;
+  var confirm = document.getElementById("confirm").value;
+  var age = document.getElementById("age").value;
+
+  if (pass !== confirm) {
+    document.getElementById("message").innerHTML = "Passwords do not match.";
+    return false;
+  }
+
+  if (age < 16 || age > 80) {
+    document.getElementById("message").innerHTML = "Age must be between 16 and 80.";
+    return false;
+  }
+
+  document.getElementById("message").innerHTML = "Registration successful!";
+  return true;
+}
+</script>
+
+</body>
+</html>
